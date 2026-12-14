@@ -5,7 +5,7 @@ module github.com/dkoshkin/golang-repository-template
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 replace github.com/dkoshkin/golang-repository-template/api => ./api
 
