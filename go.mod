@@ -5,7 +5,7 @@ module github.com/dkoshkin/golang-repository-template
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 replace github.com/dkoshkin/golang-repository-template/api => ./api
 
@@ -85,7 +85,7 @@ require (
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/exp v0.0.0-20260824195058-e88cd73687aa // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.36.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
