@@ -76,9 +76,9 @@
             ];
           };
 
-          go_1_27_4 =
+          go_1_27_5 =
             let
-              version = "1.27.4";
+              version = "1.27.5";
               # New Go releases need a newer bootstrap toolchain than the nixpkgs revision pinned in flake.lock ships,
               # see the "Bootstrap" section of the Go release notes.
               # Self-bootstrap using the official prebuilt binary of the exact version we're building,
@@ -89,19 +89,19 @@
               bootstrapArchive = {
                 x86_64-linux = {
                   file = "go${version}.linux-amd64.tar.gz";
-                  sha256 = "sha256-ciZzbCM5cZzaKPvzpU1xqmO87+N26YzvAANCaNqySEA=";
+                  sha256 = "sha256-F0so6u2rBO+YvxTuctJBItFPZvzeYYx2Aoth2fiP/5E=";
                 };
                 aarch64-linux = {
                   file = "go${version}.linux-arm64.tar.gz";
-                  sha256 = "sha256-M5JYKYiic6h6tQQ+4bLJwXosPABYC/kybEei4KqurJI=";
+                  sha256 = "sha256-Zkbw/KQfiAkK7z67/CuTqAszwynxb4oUAwKAnuoOu9s=";
                 };
                 x86_64-darwin = {
                   file = "go${version}.darwin-amd64.tar.gz";
-                  sha256 = "sha256-K3mTd3BO8S2zm9JUmV1cNIycyNhlYsqBdyQ5DlbDj0M=";
+                  sha256 = "sha256-gwz8eqnKyVfwOQgTG+4qDg5dWyLxWW4rXc3YdA4e5Zc=";
                 };
                 aarch64-darwin = {
                   file = "go${version}.darwin-arm64.tar.gz";
-                  sha256 = "sha256-kaRKK4pxZgCtlKTxQ+FWEWYg24goCGpuNgIpG+m9C7Q=";
+                  sha256 = "sha256-/D5CrSUzFso4C4x5ZQ5ZSaIHADUkC8uhQCBADu8Z0rA=";
                 };
               }.${system};
               goBootstrap = stdenv.mkDerivation {
@@ -123,7 +123,7 @@
               inherit version;
               src = fetchurl {
                 url = "https://go.dev/dl/go${version}.src.tar.gz";
-                hash = "sha256-c8+4VxrsDAEXdofbhxY9Rqog6XeWcncokaoXZU2aYJk=";
+                hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
               };
               # Skip patches that don't apply to this version
               patches = [ ];
