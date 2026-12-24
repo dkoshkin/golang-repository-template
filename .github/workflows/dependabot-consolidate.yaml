@@ -81,6 +81,17 @@ jobs:
             3. Verify the fix with `devbox run -- make build govulncheck` (both root and api
                modules) and `devbox run -- make unit-tests` before committing anything.
 
+            Every commit you author must pass this repo's gitlint rules (see `.gitlint`), which CI
+            enforces on each commit in a PR, not just on the PR title:
+            - The title must be a conventional commit, e.g. `build(deps): bump Go to 1.2.3`, and
+              at most 72 characters INCLUDING the type/scope prefix. Keep it short and put
+              module names, versions and CVE/GO IDs in the body instead.
+            - Wrap body lines at 72 characters (gitlint rejects lines over 120).
+            After committing and BEFORE every `git push`, run
+            `devbox run -- pre-commit run --hook-stage manual gitlint-ci`. If it reports one of
+            your commits, fix the message (`git commit --amend` for the latest commit) and re-run
+            until it passes. Never push while it fails, and never rewrite Dependabot's commits.
+
             If only one open PR is affected by a given fix: commit the fix onto that PR's own
             branch (`git commit`, `git push`) and move on — do not open a separate PR for a
             single-PR fix.
@@ -89,8 +100,8 @@ jobs:
             Dependabot PR: instead, create one new branch off
             ${{ github.event.repository.default_branch }} (e.g. `dependabot-consolidated-<date>`),
             `git cherry-pick` each affected PR's commit(s) onto it, apply the shared coordinating
-            fix once, verify as above, push, and `gh pr create` summarizing which PRs it
-            supersedes and why they needed consolidating. Then on each superseded PR:
+            fix once, verify as above (including gitlint), push, and `gh pr create` summarizing
+            which PRs it supersedes and why they needed consolidating. Then on each superseded PR:
             `gh pr comment <number> --body "Superseded by #<new-pr>: <short reason>"` followed by
             `gh pr close <number>`.
 
