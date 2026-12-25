@@ -39,18 +39,12 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Configure SSH signing
-        env:
-          SSH_SIGNING_PRIVATE_KEY: ${{ secrets.GIT_SSH_SIGNING_PRIVATE_KEY }}
+      # claude-code-action overwrites user.name/user.email (the committer) but not author.*,
+      # so set the author here to keep Claude's commits recognizable.
+      - name: Attribute commits to Claude
         run: |
-          mkdir -p ~/.ssh
-          echo "${SSH_SIGNING_PRIVATE_KEY}" > ~/.ssh/signing_key
-          chmod 600 ~/.ssh/signing_key
-          git config gpg.format ssh
-          git config user.signingkey "${HOME}/.ssh/signing_key"
-
-          git config user.name "${{ secrets.GIT_USER_NAME }}"
-          git config user.email "${{ secrets.GIT_USER_EMAIL }}"
+          git config author.name "claude[bot]"
+          git config author.email "41898282+claude[bot]@users.noreply.github.com"
 
       - name: Consolidate blocked Dependabot PRs
         uses: anthropics/claude-code-action@v1
@@ -58,6 +52,11 @@ jobs:
           GH_TOKEN: ${{ secrets.DEPENDENCY_AUTOMATION_TOKEN }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # GitHub only marks a commit as verified when the signing key belongs to the committer's
+          # account, so the committer must be the owner of the key and not the default claude[bot].
+          ssh_signing_key: ${{ secrets.GIT_SSH_SIGNING_PRIVATE_KEY }}
+          bot_id: "4969231"
+          bot_name: dkoshkin
           claude_args: |
             --allowedTools "Bash(git:*),Bash(gh:*),Bash(make:*),Bash(go:*),Bash(devbox:*),Read,Grep,Glob"
             --max-turns 40
@@ -91,6 +90,13 @@ jobs:
             `devbox run -- pre-commit run --hook-stage manual gitlint-ci`. If it reports one of
             your commits, fix the message (`git commit --amend` for the latest commit) and re-run
             until it passes. Never push while it fails, and never rewrite Dependabot's commits.
+
+            Git is already configured to sign commits and to set their author and committer. Do not
+            change that configuration, and do not pass `--no-gpg-sign`, `--author` or
+            `--reset-author`. After every `git push`, check each commit you created with
+            `gh api repos/${{ github.repository }}/commits/<sha> --jq .commit.verification`. If
+            `verified` is not true, do not try to work around it; report the SHA and the `reason`
+            in your final message.
 
             If only one open PR is affected by a given fix: commit the fix onto that PR's own
             branch (`git commit`, `git push`) and move on — do not open a separate PR for a
