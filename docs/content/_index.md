@@ -5,13 +5,13 @@ title = "Golang Repository Template"
 # type = "blog"
 # toc_root = true
 
-#   [cascade._target]
+#   [cascade.target]
 #   path = "/blog/**"
 
 [[cascade]]
 type = "docs"
 
-  [cascade._target]
+  [cascade.target]
   path = "/**"
 +++
 
